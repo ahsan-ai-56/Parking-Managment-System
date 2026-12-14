@@ -1,0 +1,62 @@
+import json
+import os
+from datetime import datetime
+from .manager import ParkingLot
+from .models import Car, Bike, Truck
+
+DATA_DIR = "data"
+SLOTS_FILE = "data/slots.json"
+VEHICLES_FILE = "data/vehicles.json"
+
+
+def save_state(lot):
+    os.makedirs(DATA_DIR, exist_ok=True)   # data folder na ho to bana do
+
+    slots_data = []
+    vehicles_data = []
+    for slot in lot.slots:
+        plate = None
+        if slot.vehicle is not None:
+            plate = slot.vehicle.plate
+            vehicles_data.append({
+                "plate": plate,
+                "type": slot.vehicle.vehicle_type(),
+                "slot_id": slot.slot_id,
+                "entry_time": slot.vehicle.entry_time.isoformat()
+            })
+        slots_data.append({
+            "slot_id": slot.slot_id,
+            "slot_type": slot.slot_type,
+            "plate": plate
+        })
+
+    with open(SLOTS_FILE, "w") as f:
+        json.dump(slots_data, f, indent=4)
+    with open(VEHICLES_FILE, "w") as f:
+        json.dump(vehicles_data, f, indent=4)
+
+
+def load_state():
+    lot = ParkingLot()
+    if not os.path.exists(VEHICLES_FILE):
+        return lot                          # file nahi to naya khali lot
+
+    try:
+        with open(VEHICLES_FILE, "r") as f:
+            vehicles_data = json.load(f)
+    except json.JSONDecodeError:
+        return lot                          # file kharab ho to bhi crash na ho
+
+    for item in vehicles_data:
+        if item["type"] == "car":
+            vehicle = Car(item["plate"])
+        elif item["type"] == "bike":
+            vehicle = Bike(item["plate"])
+        else:
+            vehicle = Truck(item["plate"])
+        vehicle.entry_time = datetime.fromisoformat(item["entry_time"])
+
+        for slot in lot.slots:
+            if slot.slot_id == item["slot_id"]:
+                slot.vehicle = vehicle
+    return lot
