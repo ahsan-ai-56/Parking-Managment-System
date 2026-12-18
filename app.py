@@ -1,21 +1,95 @@
+import math
 import streamlit as st
+from parking.manager import ParkingFullError, DuplicateVehicleError, VehicleNotFoundError
+from parking.storage import save_state, load_state
 
-st.title("Parking Management System")
+RATES = {"bike": 20, "car": 50, "truck": 100}   # Rs per hour
 
-if "parked" not in st.session_state:
-    st.session_state.parked = []
+st.set_page_config(page_title="Parking Management System", page_icon="🅿️", layout="wide")
+st.title("🅿️ Parking Management System")
 
-st.header("Check-In")
-plate = st.text_input("Vehicle plate number")
-vtype = st.selectbox("Vehicle type", ["car", "bike", "truck"])
+if "lot" not in st.session_state:
+    st.session_state.lot = load_state()
+if "history" not in st.session_state:
+    st.session_state.history = []
+lot = st.session_state.lot
 
-if st.button("Check-In"):
-    if plate == "":
-        st.error("Plate number likhein")
+stats_box = st.container()          # upar jagah rakhi, numbers neeche se bharenge
+
+tab1, tab2, tab3, tab4 = st.tabs(["Check-In", "Check-Out", "Slots", "History"])
+
+# ---------------- Check-In ----------------
+with tab1:
+    plate_in = st.text_input("Vehicle plate number", key="plate_in")
+    vtype = st.selectbox("Vehicle type", ["car", "bike", "truck"])
+    if st.button("Check-In"):
+        plate = plate_in.strip().upper()
+        if plate == "":
+            st.error("Plate number likhein")
+        else:
+            try:
+                slot = lot.check_in(plate, vtype)
+                save_state(lot)
+                st.success(f"{plate} ko slot {slot.slot_id} mila")
+            except (ParkingFullError, DuplicateVehicleError) as e:
+                st.error(str(e))
+
+# ---------------- Check-Out ----------------
+with tab2:
+    plate_out = st.text_input("Vehicle plate number", key="plate_out")
+    if st.button("Check-Out"):
+        plate = plate_out.strip().upper()
+        try:
+            vehicle, hours = lot.check_out(plate)
+            billed_hours = max(1, math.ceil(hours))
+            fee = billed_hours * RATES[vehicle.vehicle_type()]
+            save_state(lot)
+            st.session_state.history.append({
+                "plate": plate,
+                "type": vehicle.vehicle_type(),
+                "hours": billed_hours,
+                "fee": fee,
+            })
+            st.success(f"{plate} nikal gayi. Ghante: {billed_hours}, Fee: Rs {fee}")
+        except VehicleNotFoundError as e:
+            st.error(str(e))
+
+# ---------------- Slots ----------------
+with tab3:
+    for i in range(0, len(lot.slots), 5):
+        cols = st.columns(5)
+        for col, slot in zip(cols, lot.slots[i:i + 5]):
+            if slot.is_free():
+                col.success(f"Slot {slot.slot_id} ({slot.slot_type})  \nFree")
+            else:
+                col.error(f"Slot {slot.slot_id} ({slot.slot_type})  \n{slot.vehicle.plate}")
+
+    st.subheader("Parked Vehicles")
+    parked = []
+    for s in lot.slots:
+        if s.vehicle is not None:
+            parked.append({"slot": s.slot_id, "plate": s.vehicle.plate,
+                           "type": s.vehicle.vehicle_type(),
+                           "entry time": str(s.vehicle.entry_time)[:19]})
+    if parked:
+        st.table(parked)
     else:
-        st.session_state.parked.append({"plate": plate, "type": vtype})
-        st.success(f"{plate} parked ho gayi")
+        st.info("Abhi koi gaadi parked nahi hai")
 
-st.header("Parked Vehicles")
-st.write(f"Total: {len(st.session_state.parked)}")
-st.table(st.session_state.parked)
+# ---------------- History ----------------
+with tab4:
+    if st.session_state.history:
+        st.table(st.session_state.history)
+    else:
+        st.info("Abhi koi check-out nahi hua")
+
+# ---------------- Top stats (sab se aakhir me bharte hain) ----------------
+total = len(lot.slots)
+free = len(lot.available_slots())
+revenue = sum(h["fee"] for h in st.session_state.history)
+with stats_box:
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Total Slots", total)
+    c2.metric("Free", free)
+    c3.metric("Occupied", total - free)
+    c4.metric("Revenue (Rs)", revenue)

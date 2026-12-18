@@ -10,10 +10,13 @@ class DuplicateVehicleError(Exception):
     pass
 
 
+class VehicleNotFoundError(Exception):
+    pass
+
+
 class ParkingLot:
     def __init__(self):
         self.slots = []
-        # 10 car slots, 5 bike slots, 5 truck slots
         for i in range(1, 11):
             self.slots.append(ParkingSlot(i, "car"))
         for i in range(11, 16):
@@ -58,3 +61,12 @@ class ParkingLot:
         vehicle.entry_time = datetime.now()
         slot.vehicle = vehicle
         return slot
+
+    def check_out(self, plate):
+        for slot in self.slots:
+            if slot.vehicle is not None and slot.vehicle.plate == plate:
+                vehicle = slot.vehicle
+                slot.vehicle = None
+                seconds = (datetime.now() - vehicle.entry_time).total_seconds()
+                return vehicle, seconds / 3600
+        raise VehicleNotFoundError("Ye gaadi parked nahi hai")
