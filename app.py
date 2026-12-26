@@ -2,8 +2,8 @@ import math
 import streamlit as st
 from parking.manager import ParkingFullError, DuplicateVehicleError, VehicleNotFoundError
 from parking.storage import save_state, load_state
+from parking.fee import calculate_fee
 
-RATES = {"bike": 20, "car": 50, "truck": 100}   # Rs per hour
 
 st.set_page_config(page_title="Parking Management System", page_icon="🅿️", layout="wide")
 st.title("🅿️ Parking Management System")
@@ -42,7 +42,7 @@ with tab2:
         try:
             vehicle, hours = lot.check_out(plate)
             billed_hours = max(1, math.ceil(hours))
-            fee = billed_hours * RATES[vehicle.vehicle_type()]
+            fee = calculate_fee(vehicle.vehicle_type(), hours)
             save_state(lot)
             st.session_state.history.append({
                 "plate": plate,

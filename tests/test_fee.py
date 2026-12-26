@@ -1,0 +1,13 @@
+from parking.fee import calculate_fee
+
+
+def test_minimum_one_hour():
+    assert calculate_fee("car", 0.1) == 50
+
+
+def test_round_up():
+    assert calculate_fee("car", 1.2) == 100
+
+
+def test_bike_rate():
+    assert calculate_fee("bike", 2) == 40
