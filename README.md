@@ -16,6 +16,8 @@ The system digitally handles vehicle check-in and check-out, allocates slots aut
 - Slot grid showing free and occupied slots
 - Payment history and revenue summary
 - Data saved in JSON files, so it is not lost when the app is closed
+- Receipt on check-out (plate, entry and exit time, hours, rate, total fee)
+- Payment history saved in payments.json
 
 ## Fee rates (per hour)
 | Vehicle | Rate (Rs) |
@@ -55,6 +57,7 @@ python -m pytest
 - **Inheritance:** Car, Bike and Truck inherit from Vehicle
 - **Polymorphism:** each vehicle class returns its own `vehicle_type()`
 - **Exception handling:** ParkingFullError, DuplicateVehicleError, VehicleNotFoundError
+- **Encapsulation:** plate and entry time are private (`_plate`, `_entry_time`) and accessed through getter and setter methods
 
 ## Testing
 Tests are written with pytest and cover check-in, check-out, duplicate plates, a full lot, fee calculation, and saving and loading data.
@@ -63,6 +66,8 @@ Tests are written with pytest and cover check-in, check-out, duplicate plates, a
 - Receipt on check-out
 - Search vehicle by plate number
 - Daily revenue and occupancy report
+- Search vehicle by plate number
+- Report with total revenue, occupancy and revenue by vehicle type
 
 ## Team
 - Muhammad Ahsan: parking logic, fee calculation, frontend
