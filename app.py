@@ -1,8 +1,9 @@
 import math
+from datetime import datetime
 import streamlit as st
 from parking.manager import ParkingFullError, DuplicateVehicleError, VehicleNotFoundError
 from parking.storage import save_state, load_state, save_history, load_history
-from parking.fee import calculate_fee
+from parking.fee import calculate_fee, RATES
 
 
 st.set_page_config(page_title="Parking Management System", page_icon="🅿️", layout="wide")
@@ -51,7 +52,16 @@ with tab2:
                 "hours": billed_hours,
                 "fee": fee,
             })
-            st.success(f"{plate} nikal gayi. Ghante: {billed_hours}, Fee: Rs {fee}")
+            exit_time = datetime.now()
+            st.success("Check-out ho gaya")
+            st.markdown("### 🧾 Receipt")
+            st.write(f"**Plate:** {plate}")
+            st.write(f"**Type:** {vehicle.vehicle_type()}")
+            st.write(f"**Entry:** {str(vehicle.entry_time)[:19]}")
+            st.write(f"**Exit:** {str(exit_time)[:19]}")
+            st.write(f"**Ghante (round up):** {billed_hours}")
+            st.write(f"**Rate:** Rs {RATES[vehicle.vehicle_type()]} per ghanta")
+            st.write(f"**Total Fee:** Rs {fee}")
         except VehicleNotFoundError as e:
             st.error(str(e))
 
