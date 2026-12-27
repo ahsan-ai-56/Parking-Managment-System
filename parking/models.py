@@ -1,7 +1,16 @@
 class Vehicle:
     def __init__(self, plate):
-        self.plate = plate
-        self.entry_time = None
+        self._plate = plate        
+        self._entry_time = None
+
+    def get_plate(self):
+        return self._plate
+
+    def get_entry_time(self):
+        return self._entry_time
+
+    def set_entry_time(self, time):
+        self._entry_time = time
 
     def vehicle_type(self):
         return "vehicle"

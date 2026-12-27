@@ -39,7 +39,7 @@ class ParkingLot:
 
     def is_parked(self, plate):
         for slot in self.slots:
-            if slot.vehicle is not None and slot.vehicle.plate == plate:
+            if slot.vehicle is not None and slot.vehicle.get_plate() == plate:
                 return True
         return False
 
@@ -58,15 +58,15 @@ class ParkingLot:
         else:
             vehicle = Truck(plate)
 
-        vehicle.entry_time = datetime.now()
+        vehicle.set_entry_time(datetime.now())
         slot.vehicle = vehicle
         return slot
 
     def check_out(self, plate):
         for slot in self.slots:
-            if slot.vehicle is not None and slot.vehicle.plate == plate:
+            if slot.vehicle is not None and slot.vehicle.get_plate() == plate:
                 vehicle = slot.vehicle
                 slot.vehicle = None
-                seconds = (datetime.now() - vehicle.entry_time).total_seconds()
+                seconds = (datetime.now() - vehicle.get_entry_time()).total_seconds()
                 return vehicle, seconds / 3600
         raise VehicleNotFoundError("Ye gaadi parked nahi hai")

@@ -1,0 +1,102 @@
+[
+    {
+        "slot_id": 1,
+        "slot_type": "car",
+        "plate": "4222"
+    },
+    {
+        "slot_id": 2,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 3,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 4,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 5,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 6,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 7,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 8,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 9,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 10,
+        "slot_type": "car",
+        "plate": null
+    },
+    {
+        "slot_id": 11,
+        "slot_type": "bike",
+        "plate": null
+    },
+    {
+        "slot_id": 12,
+        "slot_type": "bike",
+        "plate": null
+    },
+    {
+        "slot_id": 13,
+        "slot_type": "bike",
+        "plate": null
+    },
+    {
+        "slot_id": 14,
+        "slot_type": "bike",
+        "plate": null
+    },
+    {
+        "slot_id": 15,
+        "slot_type": "bike",
+        "plate": null
+    },
+    {
+        "slot_id": 16,
+        "slot_type": "truck",
+        "plate": null
+    },
+    {
+        "slot_id": 17,
+        "slot_type": "truck",
+        "plate": null
+    },
+    {
+        "slot_id": 18,
+        "slot_type": "truck",
+        "plate": null
+    },
+    {
+        "slot_id": 19,
+        "slot_type": "truck",
+        "plate": null
+    },
+    {
+        "slot_id": 20,
+        "slot_type": "truck",
+        "plate": null
+    }
+]

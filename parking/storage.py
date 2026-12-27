@@ -17,12 +17,12 @@ def save_state(lot):
     for slot in lot.slots:
         plate = None
         if slot.vehicle is not None:
-            plate = slot.vehicle.plate
+            plate = slot.vehicle.get_plate()
             vehicles_data.append({
                 "plate": plate,
                 "type": slot.vehicle.vehicle_type(),
                 "slot_id": slot.slot_id,
-                "entry_time": slot.vehicle.entry_time.isoformat()
+                "entry_time": slot.vehicle.get_entry_time().isoformat()
             })
         slots_data.append({
             "slot_id": slot.slot_id,
@@ -54,7 +54,7 @@ def load_state():
             vehicle = Bike(item["plate"])
         else:
             vehicle = Truck(item["plate"])
-        vehicle.entry_time = datetime.fromisoformat(item["entry_time"])
+        vehicle.set_entry_time(datetime.fromisoformat(item["entry_time"]))
 
         for slot in lot.slots:
             if slot.slot_id == item["slot_id"]:

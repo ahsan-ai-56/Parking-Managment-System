@@ -57,7 +57,7 @@ with tab2:
             st.markdown("### 🧾 Receipt")
             st.write(f"**Plate:** {plate}")
             st.write(f"**Type:** {vehicle.vehicle_type()}")
-            st.write(f"**Entry:** {str(vehicle.entry_time)[:19]}")
+            st.write(f"**Entry:** {str(vehicle.get_entry_time())[:19]}")
             st.write(f"**Exit:** {str(exit_time)[:19]}")
             st.write(f"**Ghante (round up):** {billed_hours}")
             st.write(f"**Rate:** Rs {RATES[vehicle.vehicle_type()]} per ghanta")
@@ -73,15 +73,15 @@ with tab3:
             if slot.is_free():
                 col.success(f"Slot {slot.slot_id} ({slot.slot_type})  \nFree")
             else:
-                col.error(f"Slot {slot.slot_id} ({slot.slot_type})  \n{slot.vehicle.plate}")
+                col.error(f"Slot {slot.slot_id} ({slot.slot_type})  \n{slot.vehicle.get_plate()}")
 
     st.subheader("Parked Vehicles")
     parked = []
     for s in lot.slots:
         if s.vehicle is not None:
-            parked.append({"slot": s.slot_id, "plate": s.vehicle.plate,
+            parked.append({"slot": s.slot_id, "plate": s.vehicle.get_plate(),
                            "type": s.vehicle.vehicle_type(),
-                           "entry time": str(s.vehicle.entry_time)[:19]})
+                           "entry time": str(s.vehicle.get_entry_time())[:19]})
     if parked:
         st.table(parked)
     else:
