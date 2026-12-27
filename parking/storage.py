@@ -10,7 +10,7 @@ VEHICLES_FILE = "data/vehicles.json"
 
 
 def save_state(lot):
-    os.makedirs(DATA_DIR, exist_ok=True)   # data folder na ho to bana do
+    os.makedirs(DATA_DIR, exist_ok=True)   
 
     slots_data = []
     vehicles_data = []
@@ -39,13 +39,13 @@ def save_state(lot):
 def load_state():
     lot = ParkingLot()
     if not os.path.exists(VEHICLES_FILE):
-        return lot                          # file nahi to naya khali lot
+        return lot                         
 
     try:
         with open(VEHICLES_FILE, "r") as f:
             vehicles_data = json.load(f)
     except json.JSONDecodeError:
-        return lot                          # file kharab ho to bhi crash na ho
+        return lot                          
 
     for item in vehicles_data:
         if item["type"] == "car":
@@ -60,3 +60,18 @@ def load_state():
             if slot.slot_id == item["slot_id"]:
                 slot.vehicle = vehicle
     return lot
+
+HISTORY_FILE = "payments.json"
+
+
+def save_history(history):
+    with open(HISTORY_FILE, "w") as f:
+        json.dump(history, f)
+
+
+def load_history():
+    try:
+        with open(HISTORY_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []        

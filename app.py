@@ -1,7 +1,7 @@
 import math
 import streamlit as st
 from parking.manager import ParkingFullError, DuplicateVehicleError, VehicleNotFoundError
-from parking.storage import save_state, load_state
+from parking.storage import save_state, load_state, save_history, load_history
 from parking.fee import calculate_fee
 
 
@@ -10,7 +10,8 @@ st.title("🅿️ Parking Management System")
 
 if "lot" not in st.session_state:
     st.session_state.lot = load_state()
-if "history" not in st.session_state:
+    st.session_state.history = load_history()
+    save_history(st.session_state.history)    
     st.session_state.history = []
 lot = st.session_state.lot
 
