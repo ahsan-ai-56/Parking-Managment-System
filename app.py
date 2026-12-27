@@ -94,6 +94,39 @@ with tab4:
     else:
         st.info("Abhi koi check-out nahi hua")
 
+# ---------------- Search ----------------
+with tab5:
+    search_plate = st.text_input("Search plate number", key="search_plate")
+    if st.button("Search"):
+        plate = search_plate.strip().upper()
+        found = False
+        for s in lot.slots:
+            if s.vehicle is not None and s.vehicle.get_plate() == plate:
+                st.success(f"{plate} slot {s.slot_id} me parked hai")
+                st.write(f"Type: {s.vehicle.vehicle_type()}")
+                st.write(f"Entry: {str(s.vehicle.get_entry_time())[:19]}")
+                found = True
+        if not found:
+            st.warning("Ye gaadi parked nahi hai")
+
+# ---------------- Report ----------------
+with tab6:
+    history = st.session_state.history
+    occupied = len(lot.slots) - len(lot.available_slots())
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Vehicles checked out", len(history))
+    c2.metric("Total revenue (Rs)", sum(h["fee"] for h in history))
+    c3.metric("Occupancy %", round(occupied / len(lot.slots) * 100))
+
+    revenue_by_type = {}
+    for h in history:
+        revenue_by_type[h["type"]] = revenue_by_type.get(h["type"], 0) + h["fee"]
+    if revenue_by_type:
+        st.subheader("Revenue by vehicle type")
+        st.bar_chart(revenue_by_type)
+    else:
+        st.info("Abhi koi check-out nahi hua")
+
 # ---------------- Top stats (sab se aakhir me bharte hain) ----------------
 total = len(lot.slots)
 free = len(lot.available_slots())
