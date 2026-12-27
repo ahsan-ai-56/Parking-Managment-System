@@ -18,8 +18,7 @@ lot = st.session_state.lot
 
 stats_box = st.container()          # upar jagah rakhi, numbers neeche se bharenge
 
-tab1, tab2, tab3, tab4 = st.tabs(["Check-In", "Check-Out", "Slots", "History"])
-
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["Check-In", "Check-Out", "Slots", "History", "Search", "Report"])
 # ---------------- Check-In ----------------
 with tab1:
     plate_in = st.text_input("Vehicle plate number", key="plate_in")
