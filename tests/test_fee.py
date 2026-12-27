@@ -11,3 +11,10 @@ def test_round_up():
 
 def test_bike_rate():
     assert calculate_fee("bike", 2) == 40
+
+def test_daily_cap():
+    assert calculate_fee("car", 8) == 300
+
+
+def test_overstay_penalty():
+    assert calculate_fee("car", 25) == 550
